@@ -5,96 +5,169 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>링크 모음</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body {
   font-family: -apple-system, "Pretendard", "Noto Sans KR", sans-serif;
-  background: #f5f7fb;
+  background: #f4f6fa;
   color: #1f2430;
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  padding: 40px 16px;
+  padding: 32px 16px 80px;
 }
-.wrap { width: 100%; max-width: 640px; }
-h1 { font-size: 24px; margin-bottom: 6px; }
-.sub { color: #6b7280; font-size: 14px; margin-bottom: 28px; }
-.group { margin-bottom: 28px; }
-.group-title { font-size: 13px; color: #6b7280; margin-bottom: 10px; letter-spacing: 0.04em; }
-.item {
+.wrap { max-width: 560px; margin: 0 auto; }
+header { margin-bottom: 28px; }
+h1 { font-size: 26px; font-weight: 800; }
+.sub { margin-top: 6px; font-size: 14px; color: #6b7280; }
+.section { margin-bottom: 32px; }
+.section-title { font-size: 14px; font-weight: 700; color: #4b5563; margin-bottom: 12px; }
+.card {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   background: #ffffff;
-  border: 1px solid #e3e7ee;
-  border-radius: 12px;
-  padding: 12px 12px 12px 16px;
+  border-radius: 16px;
+  padding: 14px;
   margin-bottom: 10px;
-  transition: border-color 0.15s;
+  box-shadow: 0 1px 3px rgba(20, 30, 60, 0.06);
 }
-.item:hover { border-color: #3d6bff; box-shadow: 0 2px 10px rgba(61,107,255,0.12); }
-.info { flex: 1; min-width: 0; text-decoration: none; color: inherit; }
-.name { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
-.url { font-size: 12px; color: #8a93a3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.copy {
+.icon {
   flex-shrink: 0;
-  border: none;
-  background: #eef1f6;
-  color: #1f2430;
-  font-size: 13px;
-  padding: 9px 14px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.copy:hover { background: #e0e5ee; }
-.copy.done { background: #2e9d63; color: #ffffff; }
-.msg-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.msg-name { font-size: 15px; font-weight: 600; }
-.msg-box {
-  background: #ffffff;
-  border: 1px solid #e3e7ee;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 10px;
+  background: #eef2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
 }
-.msg-text { font-size: 14px; line-height: 1.7; white-space: pre-wrap; word-break: break-all; color: #374151; }
-.info-box { background: #f5f7fb; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
-.info-label { font-size: 12px; color: #6b7280; margin-bottom: 8px; }
+.info { flex: 1; min-width: 0; }
+.name { font-size: 16px; font-weight: 700; }
+.host { margin-top: 2px; font-size: 12px; color: #9aa1af; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.actions { display: flex; gap: 6px; flex-shrink: 0; }
+.btn {
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 40px;
+  padding: 0 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s, background 0.15s;
+}
+.btn:active { transform: scale(0.96); }
+.btn-copy { background: #3d6bff; color: #ffffff; }
+.btn-copy:hover { background: #2f58e0; }
+.btn-copy.done { background: #2e9d63; }
+.btn-open { background: #eef1f6; color: #374151; }
+.btn-open:hover { background: #e0e5ee; }
+.panel { background: #ffffff; border-radius: 16px; padding: 18px; box-shadow: 0 1px 3px rgba(20, 30, 60, 0.06); }
+.step { margin-bottom: 20px; }
+.step:last-child { margin-bottom: 0; }
+.step-head { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+.num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #3d6bff;
+  color: #ffffff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font-size: 13px; background: #ffffff; border: 1px solid #e3e7ee; border-radius: 999px; padding: 5px 11px; color: #374151; }
-.fields { display: flex; gap: 10px; margin-bottom: 14px; }
+.chip { font-size: 13px; background: #f4f6fa; border-radius: 999px; padding: 6px 12px; color: #374151; }
+.note { font-size: 12px; color: #9aa1af; margin-top: 8px; }
+.fields { display: flex; gap: 10px; }
 .field { flex: 1; display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: #6b7280; }
-.field input { font-size: 14px; padding: 9px 11px; border: 1px solid #d5dae3; border-radius: 8px; outline: none; color: #1f2430; background: #ffffff; }
+.field input {
+  font-size: 16px;
+  padding: 11px 12px;
+  border: 1.5px solid #dfe3ea;
+  border-radius: 10px;
+  outline: none;
+  color: #1f2430;
+  background: #ffffff;
+}
 .field input:focus { border-color: #3d6bff; }
+.preview {
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: #374151;
+  background: #f4f6fa;
+  border-radius: 12px;
+  padding: 14px;
+}
+.btn-big { width: 100%; min-height: 52px; font-size: 16px; margin-top: 12px; }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 20px);
+  background: #1f2430;
+  color: #ffffff;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 420px) {
+  .card { flex-wrap: wrap; }
+  .actions { width: 100%; }
+  .actions .btn { flex: 1; }
+  .fields { flex-direction: column; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>링크 모음</h1>
-  <p class="sub">필요한 링크를 복사해서 사용하세요</p>
+  <header>
+    <h1>링크 모음</h1>
+    <p class="sub">복사를 누르면 링크가 바로 복사돼요</p>
+  </header>
   <div id="list"></div>
 </div>
+<div class="toast" id="toast"></div>
 <script>
 const groups = [
   {
     title: "신청 · 안내",
     links: [
-      { name: "선생님 프로모션", url: "https://www.creatorlink.net/config" },
-      { name: "네이버 밴드 초대", url: "https://band.us/band/78582140" },
-      { name: "무료체험 이벤트", url: "https://naver.me/x2YENfX6" },
-      { name: "빼지방 신청서", url: "https://neartail.com/public/111287379530400274787/all/form/1FAIpQLSdKQDXJJzXjgt1eVMi6eflFsb5LOIRLYAWL-ZthOLzh07z6Qg" }
+      { icon: "🎓", name: "선생님 프로모션", url: "https://www.creatorlink.net/config" },
+      { icon: "💬", name: "네이버 밴드 초대", url: "https://band.us/band/78582140" },
+      { icon: "🎁", name: "무료체험 이벤트", url: "https://naver.me/x2YENfX6" },
+      { icon: "📝", name: "빼지방 신청서", url: "https://neartail.com/public/111287379530400274787/all/form/1FAIpQLSdKQDXJJzXjgt1eVMi6eflFsb5LOIRLYAWL-ZthOLzh07z6Qg" }
     ]
   },
   {
     title: "영상",
     links: [
-      { name: "원팩 소개 영상", url: "https://www.youtube.com/watch?v=_vZczd4CSy0" }
+      { icon: "▶️", name: "원팩 소개 영상", url: "https://www.youtube.com/watch?v=_vZczd4CSy0" }
     ]
   }
 ];
 
+const requireItems = ["통신사", "이메일", "주소", "생년월일", "전화번호"];
+
 const list = document.getElementById("list");
-const timers = new WeakMap();
+const toast = document.getElementById("toast");
+let toastTimer = 0;
+
+function showToast(text) {
+  toast.textContent = text;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 1600);
+}
 
 async function copyText(text) {
   try {
@@ -114,81 +187,115 @@ async function copyText(text) {
   }
 }
 
-async function onCopy(btn, url) {
-  const ok = await copyText(url);
-  btn.textContent = ok ? "복사됨" : "실패";
+const btnTimers = new WeakMap();
+
+async function onCopy(btn, text, label) {
+  const ok = await copyText(text);
+  const original = btn.dataset.label;
+  btn.textContent = ok ? "✓ 복사됨" : "복사 실패";
   btn.classList.toggle("done", ok);
-  clearTimeout(timers.get(btn));
-  timers.set(btn, setTimeout(() => {
-    btn.textContent = "복사";
+  showToast(ok ? label + " 복사됐어요" : "복사에 실패했어요");
+  clearTimeout(btnTimers.get(btn));
+  btnTimers.set(btn, setTimeout(() => {
+    btn.textContent = original;
     btn.classList.remove("done");
-  }, 1500));
+  }, 1600));
+}
+
+function makeButton(text, className) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "btn " + className;
+  b.textContent = text;
+  b.dataset.label = text;
+  return b;
+}
+
+function getHost(url) {
+  try { return new URL(url).hostname.replace("www.", ""); } catch (e) { return url; }
 }
 
 const frag = document.createDocumentFragment();
+
 for (const g of groups) {
   const section = document.createElement("div");
-  section.className = "group";
+  section.className = "section";
 
   const title = document.createElement("div");
-  title.className = "group-title";
+  title.className = "section-title";
   title.textContent = g.title;
   section.appendChild(title);
 
   for (const l of g.links) {
-    const item = document.createElement("div");
-    item.className = "item";
+    const card = document.createElement("div");
+    card.className = "card";
 
-    const info = document.createElement("a");
+    const icon = document.createElement("div");
+    icon.className = "icon";
+    icon.textContent = l.icon;
+
+    const info = document.createElement("div");
     info.className = "info";
-    info.href = l.url;
-    info.target = "_blank";
-    info.rel = "noopener noreferrer";
-
     const name = document.createElement("div");
     name.className = "name";
     name.textContent = l.name;
-
-    const url = document.createElement("div");
-    url.className = "url";
-    url.textContent = l.url;
-
+    const host = document.createElement("div");
+    host.className = "host";
+    host.textContent = getHost(l.url);
     info.appendChild(name);
-    info.appendChild(url);
+    info.appendChild(host);
 
-    const btn = document.createElement("button");
-    btn.className = "copy";
-    btn.type = "button";
-    btn.textContent = "복사";
-    btn.addEventListener("click", () => onCopy(btn, l.url));
+    const actions = document.createElement("div");
+    actions.className = "actions";
 
-    item.appendChild(info);
-    item.appendChild(btn);
-    section.appendChild(item);
+    const open = document.createElement("a");
+    open.className = "btn btn-open";
+    open.textContent = "열기";
+    open.href = l.url;
+    open.target = "_blank";
+    open.rel = "noopener noreferrer";
+
+    const copy = makeButton("복사", "btn-copy");
+    copy.addEventListener("click", () => onCopy(copy, l.url, l.name));
+
+    actions.appendChild(open);
+    actions.appendChild(copy);
+
+    card.appendChild(icon);
+    card.appendChild(info);
+    card.appendChild(actions);
+    section.appendChild(card);
   }
   frag.appendChild(section);
 }
-list.appendChild(frag);
-
-const requireItems = ["통신사", "이메일", "주소", "생년월일", "전화번호"];
 
 const msgSection = document.createElement("div");
-msgSection.className = "group";
-
+msgSection.className = "section";
 const msgTitle = document.createElement("div");
-msgTitle.className = "group-title";
+msgTitle.className = "section-title";
 msgTitle.textContent = "소비회원 가입문구";
 msgSection.appendChild(msgTitle);
 
-const box = document.createElement("div");
-box.className = "msg-box";
+const panel = document.createElement("div");
+panel.className = "panel";
 
-const infoBox = document.createElement("div");
-infoBox.className = "info-box";
-const infoLabel = document.createElement("div");
-infoLabel.className = "info-label";
-infoLabel.textContent = "가입 시 필요한 정보 (참고용)";
-infoBox.appendChild(infoLabel);
+function makeStep(n, text) {
+  const step = document.createElement("div");
+  step.className = "step";
+  const head = document.createElement("div");
+  head.className = "step-head";
+  const num = document.createElement("span");
+  num.className = "num";
+  num.textContent = n;
+  const label = document.createElement("span");
+  label.textContent = text;
+  head.appendChild(num);
+  head.appendChild(label);
+  step.appendChild(head);
+  return step;
+}
+
+const step1 = makeStep(1, "가입 시 필요한 정보");
 const chips = document.createElement("div");
 chips.className = "chips";
 for (const t of requireItems) {
@@ -197,13 +304,18 @@ for (const t of requireItems) {
   chip.textContent = "✔️ " + t;
   chips.appendChild(chip);
 }
-infoBox.appendChild(chips);
-box.appendChild(infoBox);
+step1.appendChild(chips);
+const note = document.createElement("div");
+note.className = "note";
+note.textContent = "참고용이며 복사되지 않아요";
+step1.appendChild(note);
+panel.appendChild(step1);
 
+const step2 = makeStep(2, "추천인 정보 입력");
 const fields = document.createElement("div");
 fields.className = "fields";
 
-function makeField(labelText, value, placeholder) {
+function makeField(labelText, value) {
   const label = document.createElement("label");
   label.className = "field";
   const span = document.createElement("span");
@@ -211,33 +323,25 @@ function makeField(labelText, value, placeholder) {
   const input = document.createElement("input");
   input.type = "text";
   input.value = value;
-  input.placeholder = placeholder;
   label.appendChild(span);
   label.appendChild(input);
   fields.appendChild(label);
   return input;
 }
 
-const numInput = makeField("추천인 번호", "100090865", "추천인 번호");
-const nameInput = makeField("이름", "유형수", "이름");
-box.appendChild(fields);
+const numInput = makeField("추천인 번호", "100090865");
+const nameInput = makeField("이름", "유형수");
+numInput.inputMode = "numeric";
+step2.appendChild(fields);
+panel.appendChild(step2);
 
-const head = document.createElement("div");
-head.className = "msg-head";
-const headName = document.createElement("div");
-headName.className = "msg-name";
-headName.textContent = "복사될 문구";
-const btn = document.createElement("button");
-btn.className = "copy";
-btn.type = "button";
-btn.textContent = "복사";
-head.appendChild(headName);
-head.appendChild(btn);
-box.appendChild(head);
-
-const body = document.createElement("div");
-body.className = "msg-text";
-box.appendChild(body);
+const step3 = makeStep(3, "문구 확인 후 복사");
+const preview = document.createElement("div");
+preview.className = "preview";
+step3.appendChild(preview);
+const bigCopy = makeButton("가입문구 복사하기", "btn-copy btn-big");
+step3.appendChild(bigCopy);
+panel.appendChild(step3);
 
 function buildMessage() {
   const num = numInput.value.trim();
@@ -262,16 +366,17 @@ https://www.synergyworldwide.com/KR/ko-KR/sign-in-sign-up
 }
 
 function refresh() {
-  body.textContent = buildMessage();
+  preview.textContent = buildMessage();
 }
 
 numInput.addEventListener("input", refresh);
 nameInput.addEventListener("input", refresh);
-btn.addEventListener("click", () => onCopy(btn, buildMessage()));
+bigCopy.addEventListener("click", () => onCopy(bigCopy, buildMessage(), "가입문구"));
 refresh();
 
-msgSection.appendChild(box);
-list.appendChild(msgSection);
+msgSection.appendChild(panel);
+frag.appendChild(msgSection);
+list.appendChild(frag);
 </script>
 </body>
 </html>
