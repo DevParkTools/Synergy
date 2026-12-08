@@ -81,6 +81,7 @@ h1 { font-size: 26px; font-weight: 800; }
 }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { font-size: 13px; background: #f4f6fa; border-radius: 999px; padding: 6px 12px; color: #374151; }
+.sub-label { font-size: 12px; font-weight: 700; color: #6b7280; margin: 14px 0 8px; }
 .note { font-size: 12px; color: #9aa1af; margin-top: 8px; }
 .fields { display: flex; gap: 10px; }
 .field { flex: 1; display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: #6b7280; }
@@ -140,6 +141,14 @@ h1 { font-size: 26px; font-weight: 800; }
 <script>
 const groups = [
   {
+    title: "홈페이지 · 문의",
+    links: [
+      { icon: "🌐", name: "시너지월드와이드 홈페이지", url: "https://www.synergyworldwide.com/KR/ko-KR" },
+      { icon: "💛", name: "카카오톡 문의", url: "https://open.kakao.com/me/beauty_diet_coach" },
+      { icon: "📸", name: "인스타그램", url: "https://www.instagram.com/beauty_diet_coach/" }
+    ]
+  },
+  {
     title: "신청 · 안내",
     links: [
       { icon: "🎓", name: "선생님 프로모션", url: "https://www.creatorlink.net/config" },
@@ -157,6 +166,7 @@ const groups = [
 ];
 
 const requireItems = ["통신사", "이메일", "주소", "생년월일", "전화번호"];
+const payItems = ["카드번호", "비밀번호 앞 2자리"];
 
 const list = document.getElementById("list");
 const toast = document.getElementById("toast");
@@ -295,7 +305,7 @@ function makeStep(n, text) {
   return step;
 }
 
-const step1 = makeStep(1, "가입 시 필요한 정보");
+const step1 = makeStep(1, "필요한 정보");
 const chips = document.createElement("div");
 chips.className = "chips";
 for (const t of requireItems) {
@@ -305,6 +315,19 @@ for (const t of requireItems) {
   chips.appendChild(chip);
 }
 step1.appendChild(chips);
+const payLabel = document.createElement("div");
+payLabel.className = "sub-label";
+payLabel.textContent = "결제 시 필요한 정보";
+step1.appendChild(payLabel);
+const payChips = document.createElement("div");
+payChips.className = "chips";
+for (const t of payItems) {
+  const chip = document.createElement("span");
+  chip.className = "chip";
+  chip.textContent = "💳 " + t;
+  payChips.appendChild(chip);
+}
+step1.appendChild(payChips);
 const note = document.createElement("div");
 note.className = "note";
 note.textContent = "참고용이며 복사되지 않아요";
