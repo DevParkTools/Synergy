@@ -138,6 +138,10 @@ h1 { font-size: 26px; font-weight: 800; }
 .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .flow .chip { font-size: 14px; font-weight: 700; background: #eef2ff; color: #2f58e0; }
 .arrow { color: #9aa1af; font-weight: 700; }
+[hidden] { display: none !important; }
+.search { display: flex; align-items: center; gap: 10px; background: #ffffff; border-radius: 14px; padding: 4px 14px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(20, 30, 60, 0.06); }
+.search input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-size: 16px; padding: 12px 0; color: #1f2430; }
+.empty { text-align: center; color: #9aa1af; font-size: 14px; padding: 28px 0; }
 .tabs { position: sticky; top: 8px; z-index: 10; display: flex; gap: 6px; background: #e8ebf2; padding: 5px; border-radius: 14px; margin-bottom: 24px; }
 .tab { flex: 1; border: none; background: transparent; font-size: 15px; font-weight: 700; color: #6b7280; padding: 11px 0; border-radius: 10px; cursor: pointer; transition: background 0.15s, color 0.15s; }
 .tab.active { background: #ffffff; color: #1f2430; box-shadow: 0 1px 3px rgba(20, 30, 60, 0.12); }
@@ -197,6 +201,23 @@ const prepItems = ["페파민트", "체험분 1일치 (종이 상자와 함께)"
 const strategyRows = [["마이스토리", "온라인 명함"], ["FORM", "A3", "정기구독"], ["SNS"]];
 const priceRows = [["4주", "150만원"], ["8주", "230~250만원"], ["12주", "330~365만원"], ["16주", "390~453만원"]];
 const trialPrice = "35만원";
+
+function loadSetting(key, fallback) {
+  try {
+    const v = localStorage.getItem(key);
+    return v === null ? fallback : v;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function saveSetting(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (e) {
+    return;
+  }
+}
 
 const copyPane = document.getElementById("copyPane");
 const infoPane = document.getElementById("infoPane");
@@ -258,10 +279,13 @@ function getHost(url) {
 
 const frag = document.createDocumentFragment();
 const infoFrag = document.createDocumentFragment();
+const groupEntries = [];
+const extraEntries = [];
 
 for (const g of groups) {
   const section = document.createElement("div");
   section.className = "section";
+  const cards = [];
 
   const title = document.createElement("div");
   title.className = "section-title";
@@ -307,7 +331,9 @@ for (const g of groups) {
     card.appendChild(info);
     card.appendChild(actions);
     section.appendChild(card);
+    cards.push({ el: card, text: (l.name + " " + getHost(l.url)).toLowerCase() });
   }
+  groupEntries.push({ section: section, cards: cards });
   frag.appendChild(section);
 }
 
@@ -441,6 +467,7 @@ function buildPriceText() {
 
 priceCopy.addEventListener("click", () => onCopy(priceCopy, buildPriceText(), "가격 안내"));
 priceSection.appendChild(pricePanel);
+extraEntries.push({ el: priceSection, text: "원팩 가격 안내 주차별 가격 7일 체험 가격" });
 frag.appendChild(priceSection);
 
 const msgSection = document.createElement("div");
@@ -518,8 +545,8 @@ function makeField(labelText, value) {
   return input;
 }
 
-const numInput = makeField("추천인 번호", "100090865");
-const nameInput = makeField("이름", "유형수");
+const numInput = makeField("추천인 번호", loadSetting("refNum", "100090865"));
+const nameInput = makeField("이름", loadSetting("refName", "유형수"));
 numInput.inputMode = "numeric";
 step2.appendChild(fields);
 panel.appendChild(step2);
@@ -558,25 +585,75 @@ function refresh() {
   preview.textContent = buildMessage();
 }
 
-numInput.addEventListener("input", refresh);
-nameInput.addEventListener("input", refresh);
+function onRefInput() {
+  refresh();
+  saveSetting("refNum", numInput.value);
+  saveSetting("refName", nameInput.value);
+}
+
+numInput.addEventListener("input", onRefInput);
+nameInput.addEventListener("input", onRefInput);
 bigCopy.addEventListener("click", () => onCopy(bigCopy, buildMessage(), "가입문구"));
 refresh();
 
 msgSection.appendChild(panel);
+extraEntries.push({ el: msgSection, text: "소비회원 가입문구 가입 추천인 간편등록" });
 frag.appendChild(msgSection);
+const searchBar = document.createElement("div");
+searchBar.className = "search";
+const searchIcon = document.createElement("span");
+searchIcon.textContent = "🔍";
+const searchInput = document.createElement("input");
+searchInput.type = "search";
+searchInput.placeholder = "링크 검색 (예: 밴드, 가입, 가격)";
+searchBar.appendChild(searchIcon);
+searchBar.appendChild(searchInput);
+
+const emptyNote = document.createElement("div");
+emptyNote.className = "empty";
+emptyNote.textContent = "검색 결과가 없어요";
+emptyNote.hidden = true;
+
+function applySearch() {
+  const q = searchInput.value.trim().toLowerCase();
+  let shown = 0;
+  for (const g of groupEntries) {
+    let any = false;
+    for (const c of g.cards) {
+      const ok = !q || c.text.includes(q);
+      c.el.hidden = !ok;
+      if (ok) {
+        any = true;
+        shown++;
+      }
+    }
+    g.section.hidden = !any;
+  }
+  for (const e of extraEntries) {
+    const ok = !q || e.text.includes(q);
+    e.el.hidden = !ok;
+    if (ok) shown++;
+  }
+  emptyNote.hidden = shown > 0;
+}
+
+searchInput.addEventListener("input", applySearch);
+copyPane.appendChild(searchBar);
+copyPane.appendChild(emptyNote);
 copyPane.appendChild(frag);
 infoPane.appendChild(infoFrag);
 
 const tabButtons = document.querySelectorAll(".tab");
 
 function selectTab(name) {
+  saveSetting("tab", name);
   for (const b of tabButtons) b.classList.toggle("active", b.dataset.tab === name);
   copyPane.hidden = name !== "copy";
   infoPane.hidden = name !== "info";
 }
 
 for (const b of tabButtons) b.addEventListener("click", () => selectTab(b.dataset.tab));
+selectTab(loadSetting("tab", "copy") === "info" ? "info" : "copy");
 </script>
 </body>
 </html>
